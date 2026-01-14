@@ -1,15 +1,25 @@
 import { Button } from "@/components/ui/button"
-import { categories } from "../constants"
 
 interface CategoryFilterProps {
   selectedCategory: string
   setSelectedCategory: (category: string) => void
 }
 
+const categories = [
+  "All Categories",
+  "Electronics",
+  "Fashion",
+  "Home & Garden",
+  "Vehicles",
+  "Real Estate",
+  "Jobs",
+  "Services",
+]
+
 export function CategoryFilter({ selectedCategory, setSelectedCategory }: CategoryFilterProps) {
   return (
     <div className="flex gap-2 sm:gap-3 overflow-x-auto pb-2 scrollbar-hide">
-      {categories.map((category) => (
+      {categories.map((category: string) => (
         <Button
           key={category}
           variant={selectedCategory === category ? "default" : "outline"}
